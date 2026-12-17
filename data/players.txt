@@ -1,0 +1,150 @@
+MTL
+Thomas Gillier|23|550;Sébastian Breza|29|123;Emil Gazdov|23|96
+Brayan Ceballos|26|856;Jalen Neal|23|756;Brayan Vera|28|748;Efraín Morales|23|451;Viktor Radojević||357;Bode Hidalgo|25|321;Dawid Bugaj|23|268;Luca Petrasso|27|147;Aleksandr Guboglo|20|99
+Daniel Pereira|26|794;Frankie Amaya|26|646;Samuel Piette|32|621;Wikelman Carmona|24|555;Fabian Herbers|33|440;Matty Longstaff|27|436;Ivan Losenko|22|248;Victor Loturi|26|147;Olger Escobar|20|98
+Alexis Sánchez|38|2965;Prince Owusu|30|1329;Gennadiy Synchuk|21|608;Noah Streit||451;Daniel Ríos|32|237;Dante Sealy|24|168
+NE
+Matt Turner|33|1523;JD Gunn||118;Donovan Parisian||88
+Mamadou Fofana|29|916;Joshua Wynder|22|866;Ilay Feingold|22|575;Tylon Smith|22|447;Tanner Beason|30|350;Will Sands|26|333;Ethan Kohler|22|323;Peyton Miller|19|292;Andrew Farrell|35|113
+Carles Gil|34|4952;Dániel Gazdag|31|1154;Jackson Yueill|30|1141;Alhassan Yusuf|26|995;Matt Polster|34|733;Brooklyn Raines|22|443;Jack Panayotou|23|142;Allan Oyirwoth|20|141
+Jack Harrison|30|3650;Leonardo Campana|26|1617;Griffin Yow|24|811;Dor Turgeman|23|800;Luca Langoni|25|787;Diego Fagúndez|32|316;Wilson Harris|27|239
+NYC
+Matt Freese|28|796;Tomás Romero|26|164;Greg Ranjitsingh|33|113
+Thiago Martins|32|2262;Matt Miazga|32|1639;Raul Gustavo|28|793;Tayvon Gray|24|660;Mitja Ilenic|22|392;Kevin O'Toole|28|338;Nico Cavallo|25|115;Drew Baiera||119
+James Sands|27|1274;Keaton Parks|29|1130;Andrés Perea|26|777;Aiden O'Neill|29|631;Maxi Moralez|40|500;Kai Trewin|26|312;Máximo Carrizo|19|194;Jonathan Shore|20|126
+Nicolás Fernández|27|3650;Bénie Traoré|24|2509;Hannes Wolf|28|1510;Talles Magno|25|1365;Alonso Martínez|28|850;Julián Fernández|23|784;Jovan Mijatovic|22|738;Luighi|21|665;Agustín Ojeda|23|608
+PHI
+Andre Blake|36|1181;George Marks|27|141;Andrew Rick|21|123
+Kai Wagner|30|1642;Japhet Sery Larsen|27|672;Nathan Harriel|26|437;Philippe Ndinga||340;Geiner Martínez||304;Neil Pierre|19|218;Frankie Westfield|21|125;Finn Sundstrom||102
+Danley Jean Jacques|27|703;Cavan Sullivan|17|614;Quinn Sullivan|23|568;Jovan Lukić|25|505;Jesús Bueno|28|359;Alejandro Bedoya|40|227;Jeremy Rafanello|27|186;Ben Bender|26|150
+Bruno Damiani|25|848;Indiana Vassilev|26|665;Milan Iloski|27|628;Agustín Anello|25|559;Ezekiel Alladoh|21|540;Markus Anderson|23|142;Sal Olivas|21|137
+RBNY
+John McCarthy|35|589;Ethan Horvath|32|546;AJ Marcucci|27|240
+Robert Voloder|26|685;Justin Che|23|486;Jahkeele Marshall-Rutty|23|474;Marcelo Morales|24|472;Dylan Nealis|28|413;Tim Parker|34|388;Julián Bazán||313;Omar Valencia|23|142;Matthew Dos Santos||105
+Adri Mehmeti|18|159;David Ruíz|23|232;Nehuén Benedetti||195;Ronald Donkor|22|175;Aiden Jarvis||105
+Emil Forsberg|35|6036;Eric-Maxim Choupo-Moting|38|3531;Cade Cowell|23|1224;Julian Hall|19|976;Jorge Ruvalcaba|25|789;Wiktor Bogacz|22|546;Cameron Harper|25|432;Serge Ngoma|22|234;Mohammed Sofo|22|197
+TOR
+Luka Gavran|27|249;William Yarbrough|38|150;Adisa De Rosario|22|105
+Walker Zimmerman|34|1708;Richie Laryea|32|1214;Benjamín Kuscevic|31|844;Henry Wingo|31|796;Matheus Pereira|26|664;Raheem Edwards|32|414;Kobe Franklin|24|161;Adam Pearlman|22|143;Zane Monlouis|23|138
+Djordje Mihailovic|28|2828;Niklas Dorsch|29|1104;Jonathan Osorio|35|1083;Nelson Palacio|26|473;Alonso Coello|27|335;Antone Bossenberry||103;Markus Cimermancic|22|102
+Josh Sargent|27|5266;Lewis Morgan|30|1869;Dániel Sallói|30|1413;Alejandro Piedrahita|24|797;Theo Corbeanu|25|497;Derrick Etienne Jr.|30|375;Emilio Aristizábal|21|347;Jules-Anthony Vilsaint|24|157
+ATL
+Lucas Hoyos|38|343;Jayden Hibbert|22|113
+Júnior Alonso|34|1693;Enea Mihaj|29|1557;Paulo Díaz|32|1320;Tomás Jacob|22|643;Elías Báez|23|294;Matthew Edwards|24|113;Dominik Chong Qui|19|88
+Aleksey Miranchuk|31|5085;Steven Alzate|28|1377;Giuliano Galoppo|28|720;Mauricio Amaro||713;Tristan Muyumba|30|642;Luke Brennan|22|125;Adyn Torres|19|120;Ajani Fortune|24|120;Cooper Sanchez|19|88
+Breel Embolo|30|10811;Miguel Almirón|33|7871;Emmanuel Latte Lath|28|3736;Sergio Santos|32|171;Fafà Picault|36|142;Cayman Togashi|33|113;Ashton Gordon||88
+CLT
+Kristijan Kahlina|34|814;Tyler Miller|34|251;Chituru Odunze|24|139
+Tim Ream|39|1140;Henry Kessler|29|1023;Harry Toffolo|31|1020;David Schnegg|28|756;Nathan Byrne|35|499;Andrew Privett|26|281;Morrison Agyemang|22|268;Jack Neeley|23|142
+Pep Biel|30|3016;Luca de la Torre|29|1612;Abdoulaye Doucouré|34|1012;Ashley Westwood|37|833;Brandt Bronico|32|552;Djibril Diani|29|388;Baye Coulibaly||330
+Allan Saint-Maximin|30|7199;Liel Abada|25|2649;Idan Toklomati|22|782;Archie Goodwin|22|366;Rodolfo Aloko|20|252;Brian Romero|20|186;Nimfasha Berchimas|19|165
+DC
+Sean Johnson|38|883;Alex Bono|33|263;Jordan Farr|32|123
+Kye Rowles|29|752;Sean Nealis|30|724;Kimito Nono|24|682;Keisuke Kurokawa|30|614;Lucas Bartlett|29|586;Silvan Hefti|29|435;Conner Antley|32|122;Garrison Tubbs|25|113
+Andre Dozzell|28|928;Matti Peltola|25|876;Jackson Hopkins|23|700;Brandon Servania|28|304;Hosei Kijima|25|113;Gavin Turner||110;Kamil Castillo||117
+Tai Baribo|29|2301;Louis Munteanu|25|1570;João Peglow|25|626;Nathan Ordaz|23|545;Jared Stroud|31|468;Gabriel Segal|25|113;Hakim Karamoko|22|88
+MIA
+Dayne St. Clair|30|809;Rocco Ríos Novo|25|224;Luis Barraza|30|121
+Sergio Reguilón|30|1800;Facundo Mura|28|1027;Gonzalo Luján|26|922;Micael|26|892;Maximiliano Falcón|30|674;Ian Fray|24|439;Fricio Caicedo||356;Israel Boatwright|22|115
+Rodrigo De Paul|33|9688;Casimiro|35|3538;Telasco Segovia|24|781;David Ayala|25|771;Tomás Avilés|23|523;Yannick Bright|25|464;Matías Galarza|25|423;Santi Morales|20|138
+Lionel Messi|40|28333;Germán Berterame|28|3824;Tadeo Allende|28|1000;Luis Suárez|40|803;Mateo Silvetti|21|607;Riquelme Fillipi|20|450;Dániel Pintér|20|88
+NSH
+Brian Schwake|25|167;Joe Willis|38|216;Xavier Valdez|23|98
+Jeison Palacios|33|1098;Jack Maher|27|995;Maxwell Woledzi|26|668;Andy Nájar|34|603;Daniel Lovitz|35|428;Reed Baker-Whiting|22|283;Josh Bauer|29|254;Thomas Williams|22|164
+Hany Mukhtar|32|5412;Edvard Tagseth|26|737;Patrick Yazbek|25|615;Famara Camara||334;Bryan Acosta|33|201;Matthew Corcoran|21|136;Isaiah Jones|21|117
+Sam Surridge|28|5933;Cristian Espinoza|32|2344;Elias Saad|27|1727;Alex Muyl|31|655;Ahmed Qasem|24|650;Warren Madrigal|22|404;Adem Sipic|21|142
+ORL
+Maxime Crépeau|33|600;Javier Otero|24|164;Tristan Himes||123
+Griffin Dorsey|28|768;David Brekalo|28|683;Adrián Marín|33|578;Iago|22|576;Robin Jansson|35|530;Vinícius Nogueira||444;Zakaria Taifi|21|100;Clovis Archange||101
+Martín Ojeda|28|1776;Braian Ojeda|27|908;Eduard Atuesta|30|825;Luís Otávio|20|569;Wilder Cartagena|32|530;Joran Gerbet|24|113
+Antoine Griezmann|36|13938;Marco Pasalic|26|1651;Daryl Dike|27|830;Tiago|21|600;Iván Angulo|28|583;Tyrese Spicer|26|312;Nicolás Rodríguez|23|231;Justin Ellis|20|112
+CHI
+Chris Brady|23|348;Josh Cohen|34|181;Jeff Gal|34|165
+Jack Elliott|31|1054;Andreas Hanche-Olsen|30|930;Noah Allen|23|708;Mbekezeli Mbokazi|21|656;Andrew Gutman|30|625;Leonardo Barroso|22|396;Mauricio Pineda|29|320;Sam Rogers|28|244;Jonathan Dean|30|211
+André Franco|29|1307;Robin Lod|34|867;Anton Salétros|31|750;Djé D'Avilla|24|685;Maren Haile-Selassie|28|646;Johan Gómez|25|515;Sergio Oregel|22|393;Anzor Mekvabishvili|26|286
+Robert Lewandowski|38|19510;Jonathan Bamba|31|5582;Philip Zinckernagel|32|3813;Puso Dithejane|23|283;Dylan Borso|21|121
+CIN
+Roman Celentano|26|574;Evan Louro|31|260;Fabian Mrozek|23|146
+Miles Robinson|30|3950;Teenage Hadebe|31|1230;Tyrell Malacia|27|1042;Julián Malatini|26|798;Gilberto Flores|24|437;Alvas Powell|33|326;Nick Hagglund|34|130;Kyle Smith|35|118
+Evander|29|4736;Obinna Nwobodo|30|1850;David Doudera|29|698;Samuel Gidi|23|671;Pavel Bucha|29|549;Tah Anunga|30|263;José Martínez|33|233;Gerardo Valenzuela|22|143
+Kévin Denkey|26|3810;Bryan Ramírez|27|684;Ayoub Jabbari|27|475;Ender Echenique|23|447;Kristian Fletcher|22|133;Tom Barlow|32|122
+CLB
+Patrick Schulte|26|1032;Nicholas Hagen|30|184;Evan Bush|41|113
+Eric Bailly|33|943;Steven Moreira|32|922;Sean Zawadzki|27|901;Malte Amundsen|29|748;Andrés Herrera|28|719;Rudy Camacho|36|415;Brooks Lennon|29|390;Cesar Ruvalcaba|25|113
+Brais Méndez|30|5200;Santiago Rodríguez|27|3897;André Gomes|33|972;Hugo Picard|24|781;Dylan Chambost|29|692;Sekou Bangoura|25|542;Mohamed Farsi|27|530;Taha Habroune|21|152
+Wessam Abou Ali|28|3612;Gonzalo Tapia|25|1149;Anass Zaroury|26|807;Josef Martínez|34|678;Nariman Akhundzada|23|633;Lautaro Giaccone|26|550;Jamal Thiaré|34|530
+SKC
+John Pulskamp|26|425;Stefan Cleveland|33|237;Jack Kortkamp||90
+Moisés Mosquera|25|925;Or Blorian|27|754;Emir Karić|30|628;Jake Davis|25|438;Diego Borges||330;Ethan Bartlow|27|143;Justin Reynolds|23|123;Ian James|19|122;Jayden Reid|26|117
+Lasse Berg Johnsen|27|1191;Owen Wolff|22|803;Zorhan Bassong|28|559;Rubén Ramos Jr.|20|113;Jacob Bartlett|22|91;Kwaku Agyabeng||89;Cielo Tschantret|22|88
+André Luiz|24|3319;Shapi Suleymanov|27|1065;Osvaldo Capemba|25|659;Calvin Harris|27|375;Stephen Afrifa|26|113;Seymour Reid|19|105;Taylor Calheira|24|103
+MIN
+Drake Callender|29|506;Wessel Speel|25|118;Alec Smir|28|113
+Michael Boxall|38|928;Jefferson Díaz|26|507;Nicolás Romero|23|493;Kyle Duncan|29|438;Cherrion Valerius||402;Anthony Markanich|27|396;D.J. Taylor|29|240;Morris Duggan|26|192
+Julian Gressel|33|1204;Joaquín Pereyra|28|1089;Dominik Fitz|28|893;Nectarios Triantis|24|733;Wil Trapp|34|603;Owen Gene|24|450;Carlos Harvey|27|317;Peter Stroud|25|223
+Kelvin Yeboah|27|1563;Tomás Chancalay|28|1272;Bongokuhle Hlongwane|27|1143;Maurice Malone|26|1057;Mauricio González|20|240;Jordan Adebayo-Smith|26|131;Kenyel Michel|23|113
+STL
+Roman Bürki|36|2750;Ben Lundt|31|225;Christian Olivares|23|113
+Fallou Fall|23|744;Timo Baumgartl|31|693;Mamadou Mbacke|24|496;Dante Polvara|27|454;Tomas Totland|27|392;Kyle Hiebert|29|289;Rafael Santos|29|226;Joshua Yaro|32|228;Jaziel Orozco|23|195
+Carlo Holse|28|2611;Alexandru Mățan|27|1125;Tomáš Ostrák|27|801;Daniel Edelman|24|676;Chris Durkin|27|669;Conrad Wallem|27|657;MyKhi Joyner|21|131;Miguel Perez|22|113
+Rafael Navarro|27|4952;Damion Downs|22|1644;Sang-bin Jeong|25|792;Simon Becher|27|444;Célio Pompeu|27|309;Caden Glover|20|155;Brendan McSorley|25|88
+ATX
+Brad Stuver|36|632;Damian Las|25|175
+Oleksandr Svatok|32|580;Mikkel Desler|32|550;Joseph Rosales|26|529;Jon Gallagher|31|400;Brendan Hines-Ike|32|375;Žan Kolmanič|27|375;Mateja Djordjević|24|335;Guilherme Dubas||325;Jon Bell|29|225
+Besard Šabović|29|650;Nicolás Dubersarsky|22|348;Ilie Sánchez|36|225;Micah Burton|21|136;Ervin Torres|19|90;Jorge Alastuey|24|88
+Facundo Torres|27|4405;Brandon Vazquez|28|3702;Myrto Uzuni|32|2305;Przemysław Płacheta|29|681;Christian Ramirez|36|575;CJ Fodrey|23|120
+DAL
+Daniel|33|770;Jonathan Sirois|26|268;Michael Collodi|26|126
+Shaq Moore|30|880;Sebastien Ibeagha|35|794;Osaze Urhoghide|27|644;Lalas Abubakar|32|495;Geovane Jesus|25|447;Nolan Norris|22|231;Álvaro Augusto||126;Joshua Torquato|19|96
+Herman Johansson|29|740;Ramiro|34|575;Joaquín Valiente|26|442;Christian Cappis|27|352;Ran Binyamin|22|341;Kaick|21|293;Patrickson Delgado|23|286;Diego García|20|102
+Petar Musa|29|2880;Daniel Job||961;Santiago Moreno|27|938;Anderson Julio|31|820;Logan Farrington|25|417;Bernard Kamungo|25|281;Sam Sarver|24|113
+HOU
+Jonathan Bond|34|810;Jimmy Maurer|38|225;Logan Erb|26|101
+Lucas Halter|27|1417;Marcelo Saracchi|29|948;Antônio Carlos|34|833;Felipe Andrade|25|343;Franco Negri|32|116;Reese Miller||99;Agustin Resch||88
+Mateusz Bogusz|25|2521;Artur|31|958;Diadié Samassékou|31|772;Agustín Bouzat|33|706;Duane Holmes|32|628;Héctor Herrera|37|569;Matthew Arana|20|103;Sebastián Rodríguez||97
+Guilherme|32|1925;Lyle Foster|26|1789;Duncan McGuire|26|921;Ibrahim Aliyu|25|576;Lawrence Ennali|25|574;Nick Markanich|27|203
+LAFC
+Hugo Lloris|40|800;Thomas Hasal|28|210;Cabral Carter||92
+Aaron Long|34|1050;Ryan Porteous|28|760;Sergi Palencia|31|745;Eddie Segura|30|723;Yevgen Cheberko|29|698;Artem Smolyakov|24|613;Ryan Hollingshead|36|550;Nkosi Tafari|30|482
+Leo Walta|24|1200;Mark Delgado|32|1055;Timothy Tillman|28|881;Sergio Vásquez||763;Mathieu Choinière|28|725;Igor Jesus|24|692;Ryan Raposo|28|220;Jude Terry|18|150
+Heung-min Son|35|11153;Denis Bouanga|32|4939;Tyler Boyd|32|1435;Jeremy Ebobisse|30|769;Armindo Sieb|24|665;Thayllon|21|555;Jacob Shaffelburg|27|520
+LA
+JT Marcinkowski|30|302;Novak Mićović|25|200;Brady Scott|28|113
+Jakob Glesnes|33|1262;Justin Haak|25|811;Maya Yoshida|38|716;Carlos Garcés|25|568;Julián Aude|24|385;John Nelson|29|350;Lucas Calegari|25|220;Harbor Miller|20|88
+Riqui Puig|27|5792;Sergi Roberto|35|1161;Pablo Ruiz|28|912;Marco Reus|38|902;Lucas Sanabria|23|808;Erik Thommy|32|736;Elijah Wynder|24|361;Tucker Lepley|25|115
+Hirving Lozano|31|9333;Joseph Paintsil|29|4502;João Klauss|30|2915;Kyogo Furuhashi|32|1106;Robert Taylor|32|633;Gino Vivi|26|113
+SD
+CJ dos Santos|26|391;Pablo Sisniega|32|234;Duran Ferree|20|113
+Sam Vines|28|913;Christopher McVey|30|577;Dagur Dan Thórhallsson|27|531;Ian Murphy|27|448;Osvald Søe|21|235;Manu Duah|22|212;Oscar Verhoeven|21|188;Kieran Sargeant|24|127
+Jeppe Tverskov|34|1097;Gabriel Pirani|25|867;Onni Valakari|27|782;Aníbal Godoy|37|358;Pedro Soma|21|325;David Vazquez|21|156;David Mimbang||123
+Anders Dreyer|29|3561;Elias Achouri|28|2633;Marcus Ingvartsen|31|1800;Cédric Bakambu|36|1144;Amahl Pellegrino|37|645;Alex Mighten|25|332;Anisse Saidi|20|102
+COL
+Zack Steffen|32|1100;Nicolas Hansen|25|160;Adam Beaudry|21|116
+Rob Holding|31|1200;Loïc Williams|24|974;Reggie Cannon|29|842;Miguel Navarro|28|549;Keegan Rosenberry|33|300;Kosi Thompson|24|145;Jackson Travis|23|128;Noah Cobb|22|125
+Paxten Aaronson|23|2228;Youssef Maziz|29|1051;Hamzat Ojediran|23|898;Theodore Ku-DiPietro|25|556;Josh Atencio|25|463;Wayne Frederick|23|338;Ali Fadal|23|113
+Morgan Whittaker|26|2018;Ibrahim Sadiq|27|867;Darren Yapi|22|820;Sayed Abu Farkhi|21|800;Bryce Jamison|21|126;Kimani Stewart-Baynes|22|116;Georgi Minoungou|24|113
+POR
+James Pantemis|30|321;Hunter Sulte|25|153;Trey Muse|28|113
+Kamal Miller|30|822;Joel Waterman|31|652;Juan Mosquera|24|542;Jimer Fory|25|470;Brandon Bye|31|443;Zac McGraw|30|342;Finn Surman|23|303;Alex Bonetig|25|267;Ian Smith|23|88
+David Da Costa|26|3425;José Caicedo|25|1075;Cole Bassett|26|850;Joao Ortiz|31|601;Diego Chará|41|388;Eric Izoita|19|88
+Kristoffer Velde|27|3027;Vincent Janssen|33|1747;Alexander Aravena|24|1026;Omir Fernandez|28|687;Antony|25|666;Ariel Lassiter|32|358;Gage Guerra|24|88
+RSL
+Rafael Cabral|37|704;Mason Stajduhar|29|216
+Justen Glad|30|1330;Lukas Engel|28|830;DeAndre Yedlin|34|727;Juan Jose Arias||552;Luc De Fougerolles|21|533;Alexandros Katranis|29|520;Juan Manuel Sanabria|27|500;Sam Junqua|30|483;Philip Quinton|27|175
+Stijn Spierings|31|783;Diego Luna|23|501;Noel Caliskan|27|455;Emeka Eneli|27|441;Luca Moisa||113;Griffin Dillon|24|99;Owen Anderson|20|99
+Morgan Guilavogui|29|2226;Saba Lobjanidze|32|999;Dominik Marczuk|23|796;Victor Olatunji|27|626;Taylor Booth|26|619;Ariath Piol|22|349;Dusan Zagar||302;Zach Booth|23|226
+SEA
+Andy Thomas|28|253;Stefan Frei|41|391;Max Anchor|22|113
+Yeimar Gómez Andrade|35|983;Nouhou|30|835;Álex Roldán|30|658;Jackson Ragen|28|635;Stuart Hawkins|20|125;Kalani Kossa-Rienzi|24|113;Ryan Sailor|28|113;Kim Kee-hee|37|113
+Albert Rusnák|33|2257;Cristian Roldan|32|1766;Hassani Dotson|29|828;Nikola Petković|24|516;Caden Clark|24|432;Peter Kingston||113;Snyder Brunell|20|101
+Dejan Joveljić|27|3695;Jordan Morris|32|2373;Jesús Ferreira|26|1883;Pedro de la Vega|26|1379;Paul Arriola|32|1143;Danny Musovski|31|733;Paul Rothrock|28|525;Osaze De Rosario|25|304
+SJ
+Angus Gunn|31|1619;Earl Edwards Jr.|35|220;Francesco Montali|25|117
+Dave Romney|34|962;DeJuan Jones|30|898;Daniel Munie|27|574;Benji Kikanović|27|501;Vítor Costa|33|463;Paul Marie|32|383;Jamar Ricketts|26|158;Reid Roberts|23|153
+Eduard Löwen|30|3672;Hernán López|26|1020;Ronaldo Vieira|28|854;Niko Tsakiris|22|755;Ian Harkes|32|450;Jonathan González|28|276;Beau Leroux|23|250;Noel Buck|22|150
+Timo Werner|31|4268;Cristian Arango|32|800;Luka Jovanović|21|670;Preston Judd|28|379;Ousseni Bouda|27|350;Nonso Adimabua||117
+VAN
+Yohei Takaoka|31|842;Isaac Boehmer|25|174;Adrián Zendejas|31|113
+Sam Adekugbe|32|1388;Mathías Laborda|27|1194;Tristan Blackmon|30|975;Ranko Veselinović|28|782;Édier Ocampo|23|454;Belal Halbouni|27|223;Giuseppe Bovalina|23|138;Tate Johnson|22|89
+Ryan Gauld|31|3695;Andrés Cubas|31|1153;Oliver Larraz|26|497;Aleksa Cvetkovic||493;Sebastián Ramírez|26|490;Ralph Priso|24|479;Jeevan Badwal|21|113
+Thomas Müller|37|5153;Cheikh Sabaly|28|1415;Emmanuel Sabbi|29|1168;Brian White|31|1065;Rui Modesto|27|482;Kenji Cabrera|24|440;Bruno Caicedo|21|430;Rayan Elloumi|19|104
