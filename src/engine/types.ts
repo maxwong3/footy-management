@@ -53,6 +53,16 @@ export interface Player {
   _s?: number;
   /** Temporary: suspension served this matchday. */
   srv?: number;
+  /** Matchday stamp (see matchdayStamp) when the player joined their club. Missing for players there from the start. */
+  jd?: number;
+  /** Wage, $M a season. */
+  w?: number;
+  /** Contract runs to the end of this season. */
+  ce?: number;
+  /** Club option on the last year: 1 open (picked up unless declined), 2 declined. */
+  op?: number;
+  /** 1 for a homegrown player (from a club academy). */
+  hg?: number;
 }
 
 export interface Club {
@@ -66,6 +76,12 @@ export interface Club {
   st: number;
   /** Mentality: 0 defensive, 1 balanced, 2 attacking. */
   m: number;
+  /** The eleven that started the club's last match, for chemistry. */
+  lx?: Lineup;
+  /** Commercial income (sponsors, broadcast), $M a season. */
+  rv?: number;
+  /** Academy level, 1 to 5. */
+  ac?: number;
 }
 
 export interface InboxNote {
@@ -146,6 +162,8 @@ export interface Game {
   tr: number;
   /** The player's lineup. */
   xi: Lineup;
+  /** The player's substitutes for the next match, up to BENCH_SIZE. Missing in older saves. */
+  bench?: number[];
   po: Playoffs | null;
   /** Board target: finishing position. */
   tgt: number;
@@ -154,6 +172,10 @@ export interface Game {
   /** Final league position and points, set when the regular season ends. */
   fin?: { p: number; pts: number } | null;
   sacked?: number;
+  /** 1 while the player's club money is below zero. */
+  red?: number;
+  /** The player's academy prospects. They aren't in P until signed. */
+  ya?: Player[];
 }
 
 export interface LeagueFixture {
@@ -208,6 +230,10 @@ export interface Side {
   sl: number[];
   /** Everyone who has played. */
   pl: Lineup;
+  /** Substitutes who travelled. Missing in matches from older code: then anyone available can come on. */
+  bn?: number[];
+  /** Chemistry at kick-off, 0 to 1. */
+  ch?: number;
 }
 
 /** Team strength for a stretch of the match. */

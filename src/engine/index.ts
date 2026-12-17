@@ -4,15 +4,18 @@
  */
 export * from './types';
 export * from './constants';
-export { formationSlots, overall, positionFit, ratingAt, marketValue, wage } from './ratings';
+export { formationSlots, overall, overallAt, positionFit, ratingAt, marketValue, wage } from './ratings';
 export { squadOf, isAvailable } from './players';
-export { autoLineup, clubStrength, fixMyLineup } from './lineup';
+export { autoLineup, autoBench, clubStrength, lineupStrength, fixMyLineup } from './lineup';
+export { chemistry, chemistryFactor, SETTLE_MATCHDAYS, type Chemistry } from './chemistry';
 export { createGame, takeJob, targetText } from './world';
 export { matchDate, fixtures, table, standings, type TableRow, type Standings } from './league';
 export { createMatch, tickMatch, playMatch, substitute, benchOf, type MatchOptions } from './match';
 export { playoffRound, todaysFixtures, myFixture, startFixture } from './playoffs';
 export { windowOpen, windowText, askingPrice, makeBid, acceptOffer, releasePlayer, type BidResult } from './transfers';
 export { advance, newSeason } from './season';
+export * from './contracts';
+export { signingWage } from './transfers';
 
 /*
  * Short names used by the current page (src/ui.js) and earlier code.
@@ -29,6 +32,9 @@ export {
   TRAINING_FOCUS as TRN,
   PLAYOFF_STEPS as STEP,
   divisionOf as dv,
+  ROLES as ROLE,
+  ROLE_LINE as LINE,
+  BENCH_SIZE as BENCH,
 } from './constants';
 export {
   formationSlots as slots,
@@ -38,7 +44,8 @@ export {
   marketValue as value,
 } from './ratings';
 export { squadOf as sq, isAvailable as ok } from './players';
-export { autoLineup as auto, fixMyLineup as fixXI, clubStrength as club } from './lineup';
+export { autoLineup as auto, autoBench as autoBn, fixMyLineup as fixXI, clubStrength as club, lineupStrength as xiStr } from './lineup';
+export { chemistry as chem } from './chemistry';
 export { createGame as create, takeJob as take, targetText as tgtText } from './world';
 export { matchDate as date, standings as stand } from './league';
 export { createMatch as match, tickMatch as tick, playMatch as play, substitute as sub, benchOf as bench } from './match';

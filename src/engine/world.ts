@@ -1,8 +1,9 @@
 /** Creating a new career and taking a job. */
 import { CLUBS, POTENTIAL_OVERRIDE, RATING_BONUS, type ClubInfo } from './constants';
 import { SQUADS } from './data';
+import { academyIntake, ensureContracts } from './contracts';
 import { addNote } from './inbox';
-import { autoLineup, bestFormation, clubStrength } from './lineup';
+import { autoBench, autoLineup, bestFormation, clubStrength } from './lineup';
 import { createPlayer, moveToClub } from './players';
 import { noise, random, randomInt } from './random';
 import { overall } from './ratings';
@@ -91,6 +92,9 @@ export function createGame(me?: number): Game {
     loadRealSquad(G, i, info);
     G.C[i].f = bestFormation(G, i);
   });
+  // Everyone starts the game settled at their club.
+  Object.values(G.P).forEach((p) => delete p.jd);
+  ensureContracts(G);
   if (me !== undefined && me >= 0) takeJob(G, me);
   return G;
 }
@@ -101,6 +105,9 @@ export function takeJob(G: Game, club: number): void {
   G.conf = 60;
   G.off = [];
   G.xi = autoLineup(G, club, G.C[club].f);
+  G.bench = autoBench(G, club, G.xi);
+  G.ya = [];
+  academyIntake(G);
   setBoardTarget(G);
   addNote(G, `Welcome to ${CLUBS[club][1]}`, `The board’s target: ${targetText(G.tgt)}. You have $${G.C[club].bal.toFixed(1)}M to spend.`);
 }

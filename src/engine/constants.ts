@@ -51,16 +51,31 @@ export const divisionOf = (club: number): number => (club / 6) | 0;
 
 export const POSITIONS = ['GK', 'DF', 'MF', 'FW'];
 
-/** Formation: outfield players per line (defence, midfield, attack). */
+/**
+ * Slot roles. The first four match player positions; attacking midfield (AM) and wide midfield (WM)
+ * are midfield slots that forwards can also fill with little loss.
+ */
+export const ROLES = ['GK', 'DF', 'MF', 'FW', 'AM', 'WM'];
+/** The line of the pitch each role plays in (0 goal, 1 defence, 2 midfield, 3 attack), for drawing. */
+export const ROLE_LINE = [0, 1, 2, 3, 2, 2];
+
+/** Formation: the role of each outfield slot, from defence to attack, left to right within a line. */
 export const FORMATIONS: Record<string, number[]> = {
-  '4-4-2': [4, 4, 2],
-  '4-3-3': [4, 3, 3],
-  '4-5-1': [4, 5, 1],
-  '3-5-2': [3, 5, 2],
-  '3-4-3': [3, 4, 3],
-  '5-3-2': [5, 3, 2],
+  '4-4-2': [1, 1, 1, 1, 5, 2, 2, 5, 3, 3],
+  '4-3-3': [1, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+  '4-5-1': [1, 1, 1, 1, 5, 2, 2, 2, 5, 3],
+  '4-2-3-1': [1, 1, 1, 1, 2, 2, 4, 4, 4, 3],
+  '3-5-2': [1, 1, 1, 5, 2, 2, 2, 5, 3, 3],
+  '3-4-3': [1, 1, 1, 5, 2, 2, 5, 3, 3, 3],
+  '5-3-2': [1, 1, 1, 1, 1, 2, 2, 2, 3, 3],
 };
 export const FORMATION_NAMES = Object.keys(FORMATIONS);
+
+/** Formations the computer clubs choose from. */
+export const COMPUTER_FORMATIONS = FORMATION_NAMES;
+
+/** Players in a matchday squad who don't start: up to 5 of them can come on. */
+export const BENCH_SIZE = 9;
 
 /** Styles. Possession beats counter, counter beats high press, high press beats possession. */
 export const STYLES = ['Possession', 'Counter', 'High press'];

@@ -3,7 +3,7 @@ import { FIRST_NAMES, LAST_NAMES, SKILL_WEIGHTS } from './constants';
 import { noise, pick, random, randomInt } from './random';
 import { overall } from './ratings';
 import type { Game, Player } from './types';
-import { clamp } from './util';
+import { clamp, matchdayStamp } from './util';
 
 /** Creates a generated player around a target rating and adds them to the game as a free agent. */
 export function createPlayer(G: Game, pos: number, rating: number, age: number): Player {
@@ -51,7 +51,10 @@ export function moveToClub(G: Game, p: Player, club: number): void {
   }
   p.c = club;
   p.sale = 0;
-  if (club >= 0) G.C[club].sq.push(p.id);
+  if (club >= 0) {
+    G.C[club].sq.push(p.id);
+    p.jd = matchdayStamp(G);
+  } else delete p.jd;
 }
 
 export const squadOf = (G: Game, club: number): Player[] => G.C[club].sq.map((id) => G.P[id]);

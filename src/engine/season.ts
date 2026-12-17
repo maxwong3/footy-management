@@ -1,13 +1,14 @@
 /** Moving the calendar on: matchdays, the end of the regular season, playoffs and the new season. */
 import { CALENDAR, CLUBS, POSITIONS, SQUAD_NEEDS, TRAINING_FOCUS } from './constants';
+import { contractSeasonStart, contractYear, ensureContracts, payroll, runningCosts, signFreeAgents } from './contracts';
 import { addNote } from './inbox';
 import { standings } from './league';
-import { autoLineup, bestFormation, clubStrength } from './lineup';
+import { autoBench, autoLineup, bestFormation, clubStrength } from './lineup';
 import { playMatch, settleMatch } from './match';
 import { createPlayer, moveToClub, squadOf } from './players';
 import { recordPlayoffLeg, seedPlayoffs, startFixture, todaysFixtures } from './playoffs';
 import { noise, random, randomInt } from './random';
-import { overall, wage } from './ratings';
+import { overall } from './ratings';
 import { runMarket, trimSquad } from './transfers';
 import type { Game, LeagueFixture, Match, Player, PlayoffFixture } from './types';
 import { clamp } from './util';
@@ -73,7 +74,16 @@ export function advance(G: Game, myMatch?: Match): Match | null {
   }
 
   // Wages, spread across the 34 matchdays.
-  if (regular) G.C.forEach((c, i) => (c.bal -= squadOf(G, i).reduce((t, p) => t + wage(p), 0) / 34));
+  // Each league matchday brings in a 34th of the club's commercial income and pays a 34th of its wages and running costs.
+  if (regular) G.C.forEach((c, i) => (c.bal += ((c.rv ?? 0) - payroll(G, i) - runningCosts(G, i)) / 34));
+  // The board loses patience while the player's club is in the red.
+  if (regular && G.me >= 0) {
+    if (G.C[G.me].bal < 0) {
+      if (!G.red) addNote(G, 'In the red', 'The club is spending more than it has. The board’s confidence drops every matchday until the books are back above zero.', { go: 'club' });
+      G.red = 1;
+      G.conf = Math.max(0, G.conf - 1);
+    } else delete G.red;
+  }
   if (day < 33) runMarket(G);
   else G.off = [];
 
@@ -185,21 +195,25 @@ export function newSeason(G: Game): void {
     }
   }
 
+  contractYear(G, G.season - 1);
+  G.C.forEach((_, i) => i != G.me && signFreeAgents(G, i));
+
   G.C.forEach((club, i) => {
     const average = squadOf(G, i).reduce((t, p) => t + overall(p), 0) / Math.max(1, club.sq.length);
     const addYouth = (pos: number, rating: number) => {
       const p = createPlayer(G, pos, rating + noise() * 3, randomInt(17, 20));
       p.pt = Math.round(clamp(Math.max(p.pt, overall(p) + 4 + random() * 17), 0, 94));
+      p.hg = 1;
       moveToClub(G, p, i);
       return p;
     };
     if (i == G.me) {
-      // Three academy graduates (one in ten a keeper), then enough to reach 2 GK, 5 DF, 5 MF and 3 FW.
-      const intake = [0, 0, 0].map(() => addYouth(randomInt(0, 9) ? randomInt(1, 3) : 0, average - 8));
+      // Reserves step up until the squad has 2 GK, 5 DF, 5 MF and 3 FW. Academy prospects are signed by hand.
+      const intake: Player[] = [];
       SQUAD_NEEDS.forEach((_, pos) => {
         while (squadOf(G, i).filter((p) => p.p == pos).length < [2, 5, 5, 3][pos]) intake.push(addYouth(pos, average - 8));
       });
-      addNote(G, 'Academy graduates', intake.map((p) => `${p.n} (${POSITIONS[p.p]}, ${p.a})`).join(', ') + ' join the squad.');
+      if (intake.length) addNote(G, 'Reserves step up', intake.map((p) => `${p.n} (${POSITIONS[p.p]}, ${p.a})`).join(', ') + ' join the squad to fill gaps.');
     } else {
       SQUAD_NEEDS.forEach((need, pos) => {
         while (squadOf(G, i).filter((p) => p.p == pos).length < need) addYouth(pos, 61 + (average - 61) * 0.5 - 3);
@@ -208,14 +222,19 @@ export function newSeason(G: Game): void {
       club.st = random() < 0.3 ? randomInt(0, 2) : club.st;
       club.f = bestFormation(G, i);
     }
+    // Computer clubs' income follows their payroll; the player's stays put, so wages are a real choice.
+    if (i != G.me) club.rv = Math.round((payroll(G, i) + 0.5) * 10) / 10;
     club.bal = clamp(club.bal + 2.5, i == G.me ? -99 : 1.5, 40);
   });
 
   // New free agents.
   for (let i = 0; i < 18; i++) createPlayer(G, [0, 1, 1, 2, 2, 3][i % 6], 57 + noise() * 4, randomInt(19, 33));
 
+  ensureContracts(G);
+  contractSeasonStart(G);
   if (retired.length) addNote(G, 'Retirements', retired.join(', ') + ' retired.');
   G.xi = autoLineup(G, G.me, G.C[G.me].f);
+  G.bench = autoBench(G, G.me, G.xi);
   setBoardTarget(G);
   G.conf = clamp(G.conf, 40, 90);
   addNote(G, `${G.season}–${(G.season + 1 + '').slice(2)} season`, `The board’s target: ${targetText(G.tgt)}.`);

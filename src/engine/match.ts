@@ -2,18 +2,21 @@
  * Match simulation, one minute at a time. Live and simulated matches use this same code:
  * the page calls tickMatch once per step, everything else calls playMatch.
  */
-import { fixMyLineup, autoLineup } from './lineup';
+import { chemistry, chemistryFactor } from './chemistry';
+import { autoBench, autoLineup, fixMyLineup } from './lineup';
 import { isAvailable, squadOf } from './players';
 import { random, randomInt, weightedPick } from './random';
 import { formationSlots, positionFit, ratingAt } from './ratings';
 import type { Game, Lineup, Match, Power, Score, Side } from './types';
 import { clamp } from './util';
 
-function createSide(G: Game, club: number, lineup?: Lineup | 0): Side {
+function createSide(G: Game, club: number, lineup?: Lineup | 0, bench?: number[]): Side {
   const c = G.C[club];
   const formation = c.f;
   const xi = lineup || autoLineup(G, club, formation);
   return {
+    bn: [...(bench || autoBench(G, club, xi))],
+    ch: chemistry(G, club, xi).total,
     c: club,
     f: formation,
     xi: [...xi],
@@ -34,6 +37,13 @@ export interface MatchOptions {
   agg?: Score | null;
 }
 
+/** The player's club takes their chosen eleven and bench; other clubs pick their best. */
+function mySideOr(G: Game, club: number): Side {
+  if (club != G.me) return createSide(G, club);
+  const xi = fixMyLineup(G);
+  return createSide(G, club, xi, G.bench);
+}
+
 /** Sets up a match. The player's club uses their chosen lineup; other clubs pick their best. */
 export function createMatch(G: Game, home: number, away: number, options: MatchOptions = {}): Match {
   const m: Match = {
@@ -48,7 +58,7 @@ export function createMatch(G: Game, home: number, away: number, options: MatchO
     done: false,
     pen: null,
     win: null,
-    T: [createSide(G, home, home == G.me ? fixMyLineup(G) : 0), createSide(G, away, away == G.me ? fixMyLineup(G) : 0)],
+    T: [mySideOr(G, home), mySideOr(G, away)],
     en: {},
     gl: {},
     rt: {},
@@ -66,10 +76,13 @@ export function createMatch(G: Game, home: number, away: number, options: MatchO
   return m;
 }
 
-/** How much each position line adds to attack, defence and control (GK, DF, MF, FW). */
-const ATTACK_SHARE = [0, 0.1, 0.42, 1];
-const DEFENCE_SHARE = [0, 1, 0.42, 0.08];
-const CONTROL_SHARE = [0, 0.2, 1, 0.22];
+/** How much each slot role adds to attack, defence and control (GK, DF, MF, FW, AM, WM). */
+const ATTACK_SHARE = [0, 0.1, 0.42, 1, 0.75, 0.42];
+const DEFENCE_SHARE = [0, 1, 0.42, 0.08, 0.2, 0.42];
+const CONTROL_SHARE = [0, 0.2, 1, 0.22, 0.75, 1];
+/** How likely each role is to take a shot, and to assist one. */
+const SHOOTER_WEIGHT = [0, 0.3, 1, 2, 1.5, 1];
+const ASSIST_WEIGHT = [0.03, 0.5, 1.4, 0.9, 1.4, 1.4];
 
 /** Team strength from the players on the pitch, their energy and the tactics. */
 function teamPower(G: Game, m: Match, k: number): Power {
@@ -100,6 +113,12 @@ function teamPower(G: Game, m: Match, k: number): Power {
   defence /= 5.84;
   control /= 5.24;
 
+  // Chemistry: up to 4% either way.
+  const chem = chemistryFactor(t.ch ?? 0.5);
+  attack *= chem;
+  defence *= chem;
+  control *= chem;
+
   // Mentality: defensive, balanced, attacking.
   attack *= [0.86, 1, 1.15][t.men];
   defence *= [1.13, 1, 0.87][t.men];
@@ -128,6 +147,7 @@ export function substitute(G: Game, m: Match, k: number, out: number | null, inn
   const t = m.T[k];
   const slot = t.xi.indexOf(out);
   if (slot < 0 || t.subs < 1 || t.pl.includes(inn) || !inn || !isAvailable(G.P[inn]) || G.P[inn].c != t.c) return false;
+  if (t.bn && !t.bn.includes(inn)) return false;
   t.xi[slot] = inn;
   t.pl.push(inn);
   t.subs--;
@@ -138,8 +158,11 @@ export function substitute(G: Game, m: Match, k: number, out: number | null, inn
   return true;
 }
 
-/** Available players who haven't played yet. */
-export const benchOf = (G: Game, m: Match, k: number) => squadOf(G, m.T[k].c).filter((p) => isAvailable(p) && !m.T[k].pl.includes(p.id));
+/** Substitutes who are still available and haven't played yet. */
+export const benchOf = (G: Game, m: Match, k: number) => {
+  const t = m.T[k];
+  return squadOf(G, t.c).filter((p) => isAvailable(p) && !t.pl.includes(p.id) && (!t.bn || t.bn.includes(p.id)));
+};
 
 /** Brings on the best bench player for the outgoing player's slot. */
 function substituteBest(G: Game, m: Match, k: number, out: number, why?: string): boolean {
@@ -192,15 +215,15 @@ export function tickMatch(G: Game, m: Match): void {
     if (random() < SHOT_RATE * 2 * (0.45 + 0.45 * share) * 0.74 * (mine.a / theirs.d) ** 1.35) {
       const onPitch = t.xi.filter(Boolean) as number[];
       const posOf = (id: number) => t.sl[t.xi.indexOf(id)];
-      const shooter = weightedPick(onPitch, (id) => [0, 0.3, 1, 2][posOf(id)] * (G.P[id].s[0] / 60) ** 2);
+      const shooter = weightedPick(onPitch, (id) => SHOOTER_WEIGHT[posOf(id)] * (G.P[id].s[0] / 60) ** 2);
       const sp = G.P[shooter];
       const assist =
-        random() < 0.72 ? weightedPick(onPitch.filter((id) => id != shooter), (id) => [0.03, 0.5, 1.4, 0.9][posOf(id)] * (G.P[id].s[1] / 60) ** 2) : null;
+        random() < 0.72 ? weightedPick(onPitch.filter((id) => id != shooter), (id) => ASSIST_WEIGHT[posOf(id)] * (G.P[id].s[1] / 60) ** 2) : null;
       t.x.sh++;
       m.ball = k ? 10 : 90;
       const keeper = o.xi[0];
       const goalChance =
-        GOAL_RATE * (sp.s[0] / 64) ** 1.1 * (64 / Math.max(theirs.g, 25)) ** 1.2 * (posOf(shooter) == 3 ? 1.1 : 0.92);
+        GOAL_RATE * (sp.s[0] / 64) ** 1.1 * (64 / Math.max(theirs.g, 25)) ** 1.2 * [0.92, 0.92, 0.92, 1.1, 1, 0.92][posOf(shooter)];
       if (random() < goalChance) {
         t.x.on++;
         m.sc[k]++;
@@ -311,6 +334,8 @@ export function settleMatch(G: Game, m: Match): void {
   for (const k of [0, 1]) {
     const t = m.T[k];
     const lead = m.sc[k] - m.sc[1 - k];
+    // The starting eleven, for next match's chemistry.
+    G.C[t.c].lx = t.pl.slice(0, 11);
     t.pl.forEach((id) => {
       const p = G.P[id as number];
       if (!p) return;

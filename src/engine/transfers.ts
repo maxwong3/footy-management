@@ -1,5 +1,6 @@
 /** Buying, selling and the computer clubs' transfer market. */
 import { CLUBS, POSITIONS, SQUAD_NEEDS } from './constants';
+import { fitsBudget, giveContract, marketWage, MAX_ROSTER } from './contracts';
 import { addNote } from './inbox';
 import { fixMyLineup } from './lineup';
 import { countAtPosition, createPlayer, moveToClub, squadOf } from './players';
@@ -9,7 +10,7 @@ import type { Game, Player } from './types';
 import { roundFee } from './util';
 
 /** Most players the player's squad can have before signing anyone. */
-const MAX_SQUAD = 30;
+const MAX_SQUAD = MAX_ROSTER;
 /** Fewest players the player's squad can drop to. */
 const MIN_SQUAD = 16;
 /** Computer clubs release their weakest spare players above this size. */
@@ -29,7 +30,7 @@ export const windowText = (G: Game): string =>
 
 /** Asking price in $M. Free agents cost a quarter of their value; clubs want more for their top three. */
 export function askingPrice(G: Game, p: Player): number {
-  if (p.c < 0) return Math.max(0.05, roundFee(marketValue(p) * 0.25));
+  if (p.c < 0) return 0;
   const isTopThree =
     squadOf(G, p.c)
       .sort((a, b) => overall(b) - overall(a))
@@ -52,6 +53,7 @@ export function makeBid(G: Game, id: number, share: number): BidResult {
   if (p.c >= 0 && !windowOpen(G)) return { no: 'The transfer window is closed.' };
   if (me.sq.length >= MAX_SQUAD) return { no: `Your squad is full at ${MAX_SQUAD} players.` };
   if (fee > me.bal) return { no: 'You can’t afford that.' };
+  if (!fitsBudget(G, G.me, p, signingWage(p))) return { no: 'Their wage doesn’t fit your salary budget.' };
   if (p.no !== undefined && p.no > G.day) return { no: `They won’t talk again until matchday ${p.no + 1}.` };
 
   if (random() < (share >= 1 ? 1 : share >= 0.9 ? 0.5 : 0.2)) {
@@ -61,6 +63,7 @@ export function makeBid(G: Game, id: number, share: number): BidResult {
       replaceIfShort(G, from, p);
     }
     me.bal -= fee;
+    if (from < 0) giveContract(G, p, signingWage(p));
     moveToClub(G, p, G.me);
     addNote(
       G,
@@ -73,6 +76,9 @@ export function makeBid(G: Game, id: number, share: number): BidResult {
   p.up = (p.up || 0) + 0.05;
   return { no: `${CLUBS[p.c][2]} turned it down and raised their price.` };
 }
+
+/** The wage a player joins on: a free agent asks the market rate; anyone else keeps their contract. */
+export const signingWage = (p: Player): number => (p.c < 0 || p.w === undefined ? marketWage(p) : p.w);
 
 /** When a computer club sells, it promotes a youngster if that leaves it short at the position. */
 function replaceIfShort(G: Game, club: number, sold: Player): void {
@@ -129,7 +135,7 @@ export function runMarket(G: Game): void {
     const fee = roundFee(value * (p.sale ? 0.75 + random() * 0.4 : 1.1 + random() * 0.5));
     // Buyers: clubs that can pay and would put the player near the top of their depth chart.
     const buyers = G.C.map((_, i) => i).filter(
-      (i) => i != G.me && G.C[i].bal >= fee && squadOf(G, i).filter((x) => x.p == p.p && overall(x) > overall(p)).length < [1, 4, 4, 2][p.p],
+      (i) => i != G.me && G.C[i].bal >= fee && fitsBudget(G, i, p, p.w ?? marketWage(p)) && squadOf(G, i).filter((x) => x.p == p.p && overall(x) > overall(p)).length < [1, 4, 4, 2][p.p],
     );
     if (buyers.length) {
       const buyer = pick(buyers);
@@ -148,7 +154,7 @@ export function runMarket(G: Game): void {
     const benchmark = squad.filter((p) => p.p == pos).sort((a, b) => overall(b) - overall(a))[[0, 3, 3, 1][pos]];
     if (!benchmark) continue;
     const targets = Object.values(G.P).filter(
-      (p) => p.p == pos && p.c != club && p.c != G.me && overall(p) > overall(benchmark) + 2 && askingPrice(G, p) <= G.C[club].bal,
+      (p) => p.p == pos && p.c != club && p.c != G.me && overall(p) > overall(benchmark) + 2 && askingPrice(G, p) <= G.C[club].bal && fitsBudget(G, club, p, signingWage(p)),
     );
     if (!targets.length) continue;
     const p = pick(targets);
@@ -159,6 +165,7 @@ export function runMarket(G: Game): void {
       replaceIfShort(G, from, p);
     }
     G.C[club].bal -= fee;
+    if (from < 0) giveContract(G, p, signingWage(p));
     moveToClub(G, p, club);
     trimSquad(G, club);
     if (fee > 2.5) {

@@ -80,15 +80,16 @@ function trial(home: Partial<E.Side>, away: Partial<E.Side>, n = 5000): string {
 for (const s of [0, 1, 2]) console.log(E.STYLES[s], [0, 1, 2].map((o) => trial({ st: s }, { st: o })));
 for (const s of [0, 1, 2]) console.log(E.MENTALITIES[s], [0, 1, 2].map((o) => trial({ men: s }, { men: o })));
 
-// Lineup picking: how many players the computer puts out of position across the league.
+// Lineup picking: how many players the computer puts out of position across the league
+// (a fit under 0.95; forwards in attacking or wide midfield don't count).
 {
   const H = E.createGame(23);
   const slots = E.formationSlots(H.C[23].f);
-  console.log(H.C[23].f, H.xi.map((id, k) => `${H.P[id!].n}:${E.POSITIONS[slots[k]]}`).join(', '));
+  console.log(H.C[23].f, H.xi.map((id, k) => `${H.P[id!].n}:${E.ROLES[slots[k]]}`).join(', '));
   let outOfPosition = 0;
   H.C.forEach((c, i) =>
     E.autoLineup(H, i, c.f).forEach((id, k) => {
-      if (H.P[id!].p != E.formationSlots(c.f)[k]) outOfPosition++;
+      if (E.positionFit(H.P[id!], E.formationSlots(c.f)[k]) < 0.95) outOfPosition++;
     }),
   );
   console.log('out of position league-wide', outOfPosition, 'of 330');
